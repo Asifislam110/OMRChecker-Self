@@ -1,0 +1,76 @@
+{
+  "layout_id": "pecta-a4-cross",
+  "layout_version": "1",
+  "description": "A4 answer booklet with four plus-cross fiducials and a three-symbol identity header.",
+  "provenance": {
+    "crosses": "Centres read from the vector artwork of both Sargodha reference PDFs (identical per side on all 60 pages) and confirmed within 0.06 pt on generated booklets. Arm and stroke sizes measured on generated booklets at 1200 dpi.",
+    "header": "Code areas are those of the E-Sheet code header, which reproduces the reference artwork. Label areas enclose the printed label ink measured on generated booklets, plus a search margin.",
+    "thresholds": "Set from digitally rendered pages and synthetic degradations only. They must be re-measured on physical print-and-scan before any production use."
+  },
+  "page": {
+    "width_pt": 595.2756,
+    "height_pt": 841.8898,
+    "canonical_dpi": 300
+  },
+  "crosses": {
+    "arm_length_pt": 14.17,
+    "stroke_pt": 1.45,
+    "centre_square_pt": 4.82,
+    "odd": {
+      "top_left": [55.48, 29.76],
+      "top_right": [560.04, 29.76],
+      "bottom_right": [560.04, 812.13],
+      "bottom_left": [55.48, 812.13]
+    },
+    "even": {
+      "top_left": [35.64, 29.75],
+      "top_right": [540.20, 29.75],
+      "bottom_right": [540.20, 812.11],
+      "bottom_left": [35.64, 812.11]
+    },
+    "detection": {
+      "search_window_pt": 120.0,
+      "template_margin_pt": 3.0,
+      "scales": [0.94, 1.0, 1.06],
+      "min_score": 0.6,
+      "min_margin": 0.15
+    }
+  },
+  "header": {
+    "coordinate_frame": "Points on the odd-side page. Content keeps its position relative to the crosses on both sides (within 0.16 pt), so every page is registered to this one frame.",
+    "symbols": [
+      {"role": "page_qr", "symbology": "QRCode", "rect_pt": [69.8737, 44.3708, 50.8368, 50.8368]},
+      {"role": "page_token", "symbology": "Code128", "rect_pt": [237.6302, 46.4265, 137.7775, 29.4426]},
+      {"role": "booklet_qr", "symbology": "QRCode", "rect_pt": [493.2875, 44.3708, 50.8368, 50.8368]}
+    ],
+    "labels": [
+      {"role": "page_label", "digits": 2, "rect_pt": [86.3, 91.0, 18.0, 12.5]},
+      {"role": "booklet_label", "digits": 9, "rect_pt": [492.2, 91.0, 53.0, 12.5]}
+    ],
+    "label_reader": {
+      "atlas": "label_digits_arial_9pt_300dpi.png",
+      "font": "Arial Regular, 9 pt",
+      "advance_pt": 5.0054,
+      "min_score": 0.7,
+      "min_margin": 0.1
+    }
+  },
+  "cover": {
+    "page": 1,
+    "symbols": [
+      {"role": "cover_qr", "symbology": "QRCode", "rect_pt": [69.8737, 124.0, 50.8368, 50.8368]}
+    ],
+    "note": "Extra booklet QR printed on issued covers only (esheet-issued-code-header.ts). Not part of the header strip."
+  },
+  "tolerances": {
+    "quad_side_ratio": 0.025,
+    "quad_aspect_ratio": 0.025,
+    "quad_corner_degrees": 2.5,
+    "landmark_error_pt": 2.0,
+    "side_hint_pt": 5.0
+  },
+  "templates": {
+    "BISE-SGD-MATRIC-MATH-34": {"page_count": 34},
+    "BISE-SGD-MATRIC-SCIENCE-26": {"page_count": 26}
+  }
+}

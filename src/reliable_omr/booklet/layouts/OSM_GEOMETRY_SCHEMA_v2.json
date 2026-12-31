@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSM Phase 2B versioned geometry artifact",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "workflow",
+    "coordinateConvention",
+    "layouts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0"
+    },
+    "workflow": {
+      "const": "OSM"
+    },
+    "coordinateConvention": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layouts": {
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "layoutId",
+          "layoutVersion",
+          "status",
+          "releaseStatus",
+          "artworkRevision",
+          "artworkSha256",
+          "geometryDigest",
+          "page",
+          "fields",
+          "regions",
+          "answerRegions",
+          "validationEvidence"
+        ],
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layoutId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layoutVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "digitally-measured",
+              "digitally-validated",
+              "physically-calibrated"
+            ]
+          },
+          "releaseStatus": {
+            "const": "development-only"
+          },
+          "artworkRevision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artworkSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "geometryDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "calibrationProfileReference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "page": {
+            "type": "object",
+            "required": [
+              "physicalSizeMm",
+              "physicalSizePt",
+              "canonicalDpi",
+              "canonicalSizePx",
+              "coordinateConvention",
+              "registration",
+              "pageCount",
+              "pageRoles"
+            ],
+            "properties": {
+              "physicalSizeMm": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "physicalSizePt": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "canonicalDpi": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "canonicalSizePx": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "pageCount": {
+                "enum": [
+                  26,
+                  34
+                ]
+              },
+              "pageRoles": {
+                "type": "object",
+                "minProperties": 26
+              }
+            }
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "fieldId",
+                "kind",
+                "page",
+                "pageRole",
+                "slot",
+                "logicalGroup",
+                "options"
+              ],
+              "properties": {
+                "fieldId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "mcq",
+                    "rollDigit",
+                    "paperCodeDigit",
+                    "examPart",
+                    "session",
+                    "shift",
+                    "romanTag",
+                    "longNumber",
+                    "longPart",
+                    "examinerDigit"
+                  ]
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "pageRole": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "slot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "logicalGroup": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/option"
+                  }
+                }
+              }
+            }
+          },
+          "regions": {
+            "type": "array"
+          },
+          "answerRegions": {
+            "type": "array"
+          },
+          "validationEvidence": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "option": {
+      "type": "object",
+      "required": [
+        "label",
+        "centerPt",
+        "widthPt",
+        "heightPt",
+        "radiusPt",
+        "shape",
+        "expectedOutline",
+        "measurement"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "centerPt": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "widthPt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "heightPt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radiusPt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "shape": {
+          "enum": [
+            "circle",
+            "ellipse"
+          ]
+        },
+        "expectedOutline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measurement": {
+          "type": "object",
+          "required": [
+            "inner",
+            "ringInner",
+            "ringOuter",
+            "backgroundInner",
+            "backgroundOuter",
+            "labelExclusion",
+            "status"
+          ],
+          "properties": {
+            "inner": {
+              "const": 0.55
+            },
+            "ringInner": {
+              "const": 0.82
+            },
+            "ringOuter": {
+              "const": 1.06
+            },
+            "backgroundInner": {
+              "const": 1.1
+            },
+            "backgroundOuter": {
+              "const": 1.18
+            },
+            "labelExclusion": {
+              "const": "required-before-recognition"
+            },
+            "status": {
+              "const": "smoke-only"
+            }
+          }
+        }
+      }
+    }
+  }
+}

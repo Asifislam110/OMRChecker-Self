@@ -7,6 +7,13 @@ PaperCreator sheets.
 
 ## Install and run
 
+For the private RC3 OMR/OSM image, run `docker build -t papercreator/omr:local .`
+from this repository. The container installs `requirements.lock` (direct pins
+in `requirements.rc3.txt`) and uses an empty package initializer to avoid the
+legacy CLI's logging dependencies. Supply the OMR key and, when enabled, a
+separate OSM reader key at runtime only. The commands below run the local
+engine, not the production gateway.
+
 ```bash
 python -m pip install -r requirements.service.txt
 python -m uvicorn src.reliable_omr.service:app --host 0.0.0.0 --port 8000
@@ -146,3 +153,7 @@ OpenCV HOG plus multinomial logistic candidate with
 locked answer-level shadow benchmark before any separate promotion decision.
 Synthetic tests/templates are contract examples only, not accuracy evidence.
 CNN/MobileNet/EfficientNet remain `BLOCKED_REAL_DATA`.
+
+## 30 December 2026 — isolated follow-up
+
+The offline src/reliable_omr/booklet/fields.py adapter takes an already registered grayscale page, BookletPageRead, an explicit versioned template and a matching calibration. It directly calls bubbles.extract_bubble_features, classify_bubble and resolve_mark_group and quality.assess_input_quality. No /osm/read or /process changes. Do not substitute school geometry, use a raw answer when value is null, or infer calibrated recognition from synthetic tests. Test with python -m pytest src/tests/test_booklet_fields.py -o addopts= -q.

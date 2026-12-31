@@ -63,6 +63,7 @@ def extract_bubble_features(
     center_px: Sequence[float],
     radius_px: float,
     classification: Mapping[str, float],
+    *, sample=None,
 ) -> BubbleFeatures:
     """Measure inner ink against the printed ring and nearby paper.
 
@@ -71,32 +72,43 @@ def extract_bubble_features(
     measured independently and does not count as inner fill.
     """
 
-    center_x, center_y = center_px
-    outer_ratio = float(classification["background_outer_ratio"])
-    extent = int(np.ceil(radius_px * outer_ratio)) + 1
-    x0 = max(0, int(np.floor(center_x)) - extent)
-    x1 = min(gray.shape[1], int(np.floor(center_x)) + extent + 1)
-    y0 = max(0, int(np.floor(center_y)) - extent)
-    y1 = min(gray.shape[0], int(np.floor(center_y)) + extent + 1)
-    if x1 <= x0 or y1 <= y0:
-        return BubbleFeatures(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+    if sample is not None:
+        # A validated two-axis window changes only pixel membership.
+        window = sample.window
+        crop = gray[window.roi].astype(np.float32) / 255.0
+        if crop.shape != window.interior.shape:
+            raise ValueError("bubble_roi_clipped")
+        inner, ring, background = sample.inner, window.ring, window.background
+        local = window.footprint & ~sample.excluded
+        valid_pixel_fraction = 1.0
+    else:
+        center_x, center_y = center_px
+        outer_ratio = float(classification["background_outer_ratio"])
+        extent = int(np.ceil(radius_px * outer_ratio)) + 1
+        x0 = max(0, int(np.floor(center_x)) - extent)
+        x1 = min(gray.shape[1], int(np.floor(center_x)) + extent + 1)
+        y0 = max(0, int(np.floor(center_y)) - extent)
+        y1 = min(gray.shape[0], int(np.floor(center_y)) + extent + 1)
+        if x1 <= x0 or y1 <= y0:
+            return BubbleFeatures(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
 
-    crop = gray[y0:y1, x0:x1].astype(np.float32) / 255.0
-    yy, xx = np.ogrid[y0:y1, x0:x1]
-    distance = np.sqrt((xx - center_x) ** 2 + (yy - center_y) ** 2)
-    inner = distance <= radius_px * classification["inner_radius_ratio"]
-    ring = (
-        (distance >= radius_px * classification["ring_inner_ratio"])
-        & (distance <= radius_px * classification["ring_outer_ratio"])
-    )
-    background = (
-        (distance >= radius_px * classification["background_inner_ratio"])
-        & (distance <= radius_px * classification["background_outer_ratio"])
-    )
-    expected_side = 2 * extent + 1
-    valid_pixel_fraction = float(
-        crop.shape[0] * crop.shape[1] / float(expected_side * expected_side)
-    )
+        crop = gray[y0:y1, x0:x1].astype(np.float32) / 255.0
+        yy, xx = np.ogrid[y0:y1, x0:x1]
+        distance = np.sqrt((xx - center_x) ** 2 + (yy - center_y) ** 2)
+        inner = distance <= radius_px * classification["inner_radius_ratio"]
+        ring = (
+            (distance >= radius_px * classification["ring_inner_ratio"])
+            & (distance <= radius_px * classification["ring_outer_ratio"])
+        )
+        background = (
+            (distance >= radius_px * classification["background_inner_ratio"])
+            & (distance <= radius_px * classification["background_outer_ratio"])
+        )
+        expected_side = 2 * extent + 1
+        valid_pixel_fraction = float(
+            crop.shape[0] * crop.shape[1] / float(expected_side * expected_side)
+        )
+        local = distance <= radius_px * outer_ratio
     if not np.any(inner) or not np.any(ring) or not np.any(background):
         return BubbleFeatures(
             0.0, 0.0, 0.0, 0.0, 0.0, round(valid_pixel_fraction, 4)
@@ -105,7 +117,7 @@ def extract_bubble_features(
     inner_light = float(np.mean(crop[inner]))
     ring_light = float(np.mean(crop[ring]))
     background_light = float(np.median(crop[background]))
-    local_pixels = crop[distance <= radius_px * outer_ratio]
+    local_pixels = crop[local]
     low, high = np.percentile(local_pixels, [10, 90])
     local_range = max(0.15, float(high - low))
 

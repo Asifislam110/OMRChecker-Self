@@ -1,0 +1,26 @@
+services:
+  keap-omr:
+    build: .
+    image: papercreator/omr:local
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 320s
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    tmpfs:
+      - /work:rw,noexec,nosuid,nodev,uid=10001,gid=10001,mode=0700,size=512m
+    cpus: "${OMR_CPUS:-2}"
+    mem_limit: "${OMR_MEMORY:-2g}"
+    pids_limit: 128
+    environment:
+      OMR_API_KEY_FILE: /run/secrets/omr
+      OMR_WORKERS: "${OMR_WORKERS:-1}"
+    secrets: [omr]
+    networks: [scan-private]
+networks:
+  scan-private:
+    internal: true
+secrets:
+  omr:
+    file: ${KEAP_OMR_SECRET:?set absolute secret file path}

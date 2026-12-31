@@ -1,0 +1,6 @@
+services:
+  keap-omr:
+    ports: ["127.0.0.1:18000:8000"]
+    networks: [scan-private, scan-loopback]
+networks:
+  scan-loopback: {}

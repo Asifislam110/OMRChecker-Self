@@ -5,3 +5,5 @@ opencv-contrib-python-headless>=4.8,<5
 fastapi>=0.100,<1
 python-multipart>=0.0.6,<1
 uvicorn>=0.23,<1
+# OSM booklet QR and Code 128 decoder.
+zxing-cpp>=2.3,<4

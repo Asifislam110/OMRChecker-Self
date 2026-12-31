@@ -1,0 +1,10 @@
+*
+!src/reliable_omr/**
+!docker/__init__.py
+!requirements.lock
+!gateway.py
+!start.py
+!health.py
+!LICENSE
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,81 @@
+{
+ "BISE-SGD-MATRIC-MATH-34": {
+  "binding": {
+   "artwork": "bee29921bd254276db2d20d3daf6de0956db421190bb3281da4230cf0f1ca23e",
+   "artworkRevision": "esheet-test-only-opening-v2",
+   "blankPdf": "83e7d71e3f875b0eff9629d1cbfdf84381059d81ae31da4fea3355fa03552357",
+   "coordinates": "PDF points; top left, right/down; odd cross frame",
+   "dpi": 300,
+   "frame": "pecta-a4-cross@1",
+   "geometry": "eac7b35401dbb216b4b7d29bc2068206a63a5dee92d5ca57f05eebf895b24a49",
+   "geometryFile": "04afbf5fe794ba5e4d00d33a4294893e9a528b25829ea177089b54ae9b48efd2",
+   "pixelCenterOffset": -0.5,
+   "profile": "osm-digital-measurement@1",
+   "revision": "pecta-sargodha-math-34@2.1.0",
+   "size": [
+    2480,
+    3508
+   ],
+   "template": "BISE-SGD-MATRIC-MATH-34"
+  },
+  "pages": {
+   "1": "fd71d406acf1ca57c89bcab9c921cecb649e1776c7c2cdd9b60dcf2b25d8cd8f",
+   "10": "d67aaa74a34ca9a1888f55a615cf4bebcc7eb37b37ab8b6a93b287d5437a38b1",
+   "11": "2141f828b650e120b623cf03c4f2727075b5a51cb9ea4d205a35504e1b706177",
+   "12": "0b94f3c98ddeeef844b6c9b63fce5488a9881eb977eaf7f17c55fb3696a3c1c5",
+   "13": "7d1a6248bc2e908911459c63721aec2985fb9867f032eedc63a298b9206b5168",
+   "14": "289d54bb4c1f1204df58fad2ec72ef739e5f504044caf447e3148004f9dd1a5b",
+   "15": "84968cc74b21f35aef52a93062532a397972b77e16a1077d86cab9a74c0ae664",
+   "16": "f2a0b59c828a9b0cd39b5c195da8a801d9bd8eb7beab79195708d88a5eb4c2b2",
+   "18": "b9865c69e027cf967d01b88c5c980c7db95e14de4163a1964ce0475df4d0cdd4",
+   "20": "eec71664058475aa00f22b1c910cb7c912a772ceb980ea00858fe68f2cfb219e",
+   "22": "f6de4888a8fe3204ddfbdd787266a5200dcdb99bca24b9ba53f664e50571def8",
+   "24": "d5acc168d5fee4ecc7b9dc919a68b7774299d710accda99e50b53b0111fb582d",
+   "26": "d2a87e80d2ab504165f9b9176e2b8bb99735c19305492e38e61a3c34e251eb46",
+   "28": "905c5884371b7235fe07693710c3ea48c88ab9588cccec9a38aeea6749528ecc",
+   "3": "d2f457e974567fb0b9078bb747968a704cb666a134fe174e3e634bd0c4794d2f",
+   "30": "ad8179303f943508d98fb277504e23fe343f297968d032040d724e1275f6d283",
+   "5": "a07b9cdb7ac6cba9410a0aedc6f30068bc26cf03fe729433626ede52f096a71a",
+   "6": "da9691f906ad85eee7cc0c817e12f742bf5596c5c22c68ce7d1657ef65ede79d",
+   "7": "8c88dd722a8c67a9adf0d7d1a520f0b94a12851ddc3a58592655fd46b3fb9ec4",
+   "8": "3d5a6b8d67a3cc966b070e355a33a8746da1911ab82527e5ab46bf71c799973d",
+   "9": "10d1f519d186e86fe5afead4661c7c8eeddfdecde870008cdf76e8ea68433c47"
+  }
+ },
+ "BISE-SGD-MATRIC-SCIENCE-26": {
+  "binding": {
+   "artwork": "4a1d24dd2ac4330430e6494d7e8263936ae0dbcda5e48d93a474dc1f50253001",
+   "artworkRevision": "esheet-test-only-opening-v2",
+   "blankPdf": "bfaeaf6c7ce9fcc6358f990d724f152e9611f9b9c9704107bcc7c5eecb2f2aa4",
+   "coordinates": "PDF points; top left, right/down; odd cross frame",
+   "dpi": 300,
+   "frame": "pecta-a4-cross@1",
+   "geometry": "20b4057411a29bb335caf619ceb018ae20ce6578113f08b1477a73ef1c11a8f6",
+   "geometryFile": "04afbf5fe794ba5e4d00d33a4294893e9a528b25829ea177089b54ae9b48efd2",
+   "pixelCenterOffset": -0.5,
+   "profile": "osm-digital-measurement@1",
+   "revision": "pecta-sargodha-science-26@2.1.0",
+   "size": [
+    2480,
+    3508
+   ],
+   "template": "BISE-SGD-MATRIC-SCIENCE-26"
+  },
+  "pages": {
+   "1": "e8c1ec00d2d6606defbfed2e93002a283616ec22434b4b6e55dfa2fb7cadbf76",
+   "10": "7e6200822a6680a5b24c758c39bd7d69a514677e3bdbd6dd32f9aee5ab02c48e",
+   "11": "907030d53af474de5e6a49d2debaa9f5070f3cc53111fb4bb77bcd4c05a01ab0",
+   "12": "b2d935e57a26fe5e199615443547eb72643c1f8f71b0d5f2f5fafbc31f798c86",
+   "13": "98729500bde3a664a5b901feea137a73c07404fcf452b2d5717721f034480564",
+   "14": "0c06fb0a441c62eea447eb09b49e17a77dbbac389cc1c15e866eca1200423f1e",
+   "18": "b0a59a24eb3571b7f4690cfcc260e08d63b13c116f83a7b5da36a9744bdfca44",
+   "22": "a08aab99f9f6b27bd70af8651ebc24df19a99f702a4c9d269da4b68598255e0e",
+   "3": "6531ed26adcc5ebf2f0b3d12b69c248fbe9826c5bdebac24fd781cec83f150a0",
+   "5": "bcb6c529ae8c8870aad1317c0cd03bd5ddce2429e704ab8467969f15b3bfc6d1",
+   "6": "1e9efbd7d18beb43a9dcfa44f567f3d94a397ef089e7d2885604ce0092ecc42f",
+   "7": "4a6f62748b9b07de9861d0764ccdf6711694ed921934d24effd3facc07df08c4",
+   "8": "9b37623ad02a468a598badb752741cb93fe662e54220c98a54d8b4b7b5266d78",
+   "9": "ee93470ef25ed40fc6e66e4336ec70ef4968fcfdc524da0e3ee183482ebbbdad"
+  }
+ }
+}

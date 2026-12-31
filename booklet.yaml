@@ -1,0 +1,8 @@
+services:
+  keap-omr:
+    environment:
+      OSM_READER_API_KEY_FILE: /run/secrets/booklet
+    secrets: [booklet]
+secrets:
+  booklet:
+    file: ${KEAP_BOOKLET_SECRET:?set separate absolute secret file path}
